@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>النموذج التفاعلي لقلم دواء الذكي</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1200px;height:920px;box-sizing:border-box;padding:40px;display:flex;flex-direction:column;gap:24px;background:#F3F6F5;color:#0F2A2B;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:36px;font-weight:700;color:#0B5D5E">قلم دواء الذكي</h1>
+<p style="margin:0;font-size:17px;color:#4A6061">نموذج أولي تفاعلي: اضغط على الزر لتجرّب خطوات الاستخدام كما يسمعها المستخدم</p>
+</div>
+<div style="padding:8px 16px;border-radius:999px;background:#FCE9C8;color:#7A4300;font-size:14px;font-weight:600">بيانات تجريبية للعرض</div>
+</div>
+
+<div style="display:flex;gap:28px;flex:1;min-height:0">
+
+<div style="width:290px;flex:none;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0 0 4px;font-size:19px;font-weight:700">خطوات الاستخدام</h2>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button onClick="{{s.go}}" style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;border:2px solid {{s.bd}};background:{{s.bg}};color:{{s.fg}};font-size:17px;font-weight:600;text-align:start;min-height:56px">
+<span style="width:30px;height:30px;border-radius:50%;background:{{s.numBg}};color:{{s.numFg}};display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">{{s.num}}</span>
+<span>{{s.name}}</span>
+</button>
+</sc-for>
+<div style="flex:1"></div>
+<button onClick="{{toggleMismatch}}" style="padding:12px 16px;border-radius:14px;border:2px solid {{mmBd}};background:{{mmBg}};color:{{mmFg}};font-size:16px;font-weight:600;min-height:52px">{{mmLabel}}</button>
+<button onClick="{{reset}}" style="padding:12px 16px;border-radius:14px;border:2px solid #C9D8D6;background:#FFFFFF;color:#0F2A2B;font-size:16px;font-weight:600;min-height:52px">إعادة التشغيل</button>
+</div>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+
+<div style="background:#FFFFFF;border:1px solid #D5E1DF;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px">
+
+<div style="direction:ltr;display:flex;align-items:center;height:136px">
+<div style="width:128px;height:108px;background:#0F2A2B;border-radius:54px 10px 10px 54px;display:flex;align-items:center;justify-content:center;flex:none">
+<div style="width:64px;height:64px;border-radius:50%;border:6px solid {{ringColor}};background:#163F40;box-sizing:border-box"></div>
+</div>
+<div style="flex:1;height:136px;background:#0B5D5E;display:flex;align-items:center;justify-content:center;border-radius:10px">
+<div style="width:300px;height:92px;background:#0F2A2B;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;direction:rtl">
+<div style="font-size:38px;font-weight:700;line-height:1.1;color:{{screenColor}}">{{screenMain}}</div>
+<div style="font-size:15px;color:#BFE0DC">{{screenSub}}</div>
+</div>
+</div>
+<div style="width:150px;height:108px;background:#0F2A2B;border-radius:10px 54px 54px 10px;display:flex;align-items:center;justify-content:center;flex:none">
+<div style="width:84px;height:40px;border-radius:20px;background:#D7ECEA"></div>
+</div>
+</div>
+
+<div style="direction:ltr;display:flex;justify-content:space-between;align-items:flex-start;font-size:15px;color:#4A6061;font-weight:500">
+<div style="width:200px;direction:rtl;text-align:center">كاميرا القراءة (ذكاء اصطناعي)</div>
+<div style="width:200px;direction:rtl;text-align:center">شاشة الوزن</div>
+<div style="width:200px;direction:rtl;text-align:center">مدخل الملعقة (استخدام واحد)</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:20px">
+<button onClick="{{advance}}" style="padding:14px 26px;border-radius:14px;border:none;background:#0B5D5E;color:#FFFFFF;font-size:19px;font-weight:700;min-height:56px;flex:none">{{btnLabel}}</button>
+<div style="flex:1;min-width:0">
+<sc-if value="{{showFill}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#4A6061;font-weight:500"><span>مستوى الدواء في الملعقة</span><span>{{pouredText}} / 5.0 مل</span></div>
+<div style="height:14px;border-radius:7px;background:#D7ECEA;overflow:hidden"><div style="height:14px;border-radius:7px;background:#0B5D5E;width:{{fillPct}}"></div></div>
+</div>
+</sc-if>
+</div>
+<div style="padding:10px 16px;border-radius:999px;border:2px solid {{beepBd}};background:{{beepBg}};color:{{beepFg}};font-size:15px;font-weight:600;flex:none">{{beepLabel}}</div>
+</div>
+
+</div>
+
+<div style="display:flex;gap:16px;flex:1;min-height:0">
+
+<div style="flex:1.1;min-width:0;border-radius:20px;padding:24px;background:{{voiceBg}};color:{{voiceFg}};display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+<span>ما يسمعه المستخدم</span>
+</div>
+<div style="font-size:23px;line-height:1.7;font-weight:600">{{voiceText}}</div>
+</div>
+
+<div style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #D5E1DF;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:15px;font-weight:600;color:#4A6061;margin-bottom:4px">ما قرأه الجهاز من الليبلين</div>
+<sc-if value="{{showReading}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:17px;color:#4A6061;padding:12px 0">جارٍ القراءة…</div>
+</sc-if>
+<sc-if value="{{showRows}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 12px;border-radius:10px;background:{{r.bg}};color:{{r.fg}};font-size:16px">
+<span style="font-weight:500">{{r.k}}</span>
+<span style="font-weight:600">{{r.v}}</span>
+</div>
+</sc-for>
+</sc-if>
+</div>
+
+</div>
+
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":920}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, mismatch: false, poured: 0 };
+  }
+
+  goTo(i) {
+    const mismatch = i > 1 ? false : this.state.mismatch;
+    this.setState({ step: i, mismatch: mismatch, poured: i === 3 ? 5 : 0 });
+  }
+
+  advance() {
+    const { step, mismatch, poured } = this.state;
+    if (step === 0) {
+      this.setState({ step: 1 });
+    } else if (step === 1) {
+      if (mismatch) this.setState({ step: 0, mismatch: false });
+      else this.setState({ step: 2, poured: 0 });
+    } else if (step === 2) {
+      const next = Math.min(5, poured + 0.5);
+      this.setState({ poured: next, step: next >= 5 ? 3 : 2 });
+    } else {
+      this.setState({ step: 0, poured: 0, mismatch: false });
+    }
+  }
+
+  toggleMismatch() {
+    this.setState({ mismatch: !this.state.mismatch, step: 0, poured: 0 });
+  }
+
+  reset() {
+    this.setState({ step: 0, mismatch: false, poured: 0 });
+  }
+
+  renderVals() {
+    const { step, mismatch, poured } = this.state;
+    const warn = step === 1 && mismatch;
+    const near = step === 2 && poured >= 4;
+    const done = step === 3;
+
+    const names = ['مسح الليبلين', 'التحقق والمقارنة', 'قياس الجرعة', 'اكتمال الجرعة'];
+    const steps = names.map((n, i) => ({
+      num: i + 1,
+      name: n,
+      bg: i === step ? '#0B5D5E' : '#FFFFFF',
+      fg: i === step ? '#FFFFFF' : '#0F2A2B',
+      bd: i === step ? '#0B5D5E' : '#C9D8D6',
+      numBg: i === step ? '#FFFFFF' : '#D7ECEA',
+      numFg: '#0B5D5E',
+      go: () => this.goTo(i)
+    }));
+
+    let ringColor = '#3F7F80';
+    if (step === 0) ringColor = '#F2A33A';
+    if (warn) ringColor = '#E0623A';
+
+    let screenMain = 'جاهز';
+    let screenSub = 'قرّب القلم من الليبل';
+    if (step === 0) { screenMain = 'جارٍ المسح'; screenSub = 'الكاميرا تقرأ الليبل'; }
+    if (step === 1) {
+      screenMain = warn ? 'توقّف' : '5 مل';
+      screenSub = warn ? 'الدواء غير مطابق' : 'الجرعة المطلوبة';
+    }
+    if (step === 2) { screenMain = poured.toFixed(1) + ' مل'; screenSub = 'من 5.0 مل'; }
+    if (step === 3) { screenMain = '5.0 مل'; screenSub = 'اكتملت الجرعة'; }
+    const screenColor = warn ? '#FFB199' : done ? '#9BE3C4' : '#E8F5F3';
+
+    let voiceText = 'جاهز للمسح. قرّب القلم من علبة الدواء ثم من ليبل الصيدلية.';
+    if (step === 1) {
+      voiceText = warn
+        ? 'تنبيه. الدواء لا يطابق الوصفة. لا تستخدمه واطلب المساعدة.'
+        : 'الدواء فيفادول شراب. الجرعة المطلوبة خمسة مل. الدواء مطابق للوصفة وتاريخ الانتهاء ساري.';
+    }
+    if (step === 2) {
+      voiceText = poured === 0
+        ? 'جاهز لوضع الدواء. ضع الملعقة في المدخل وابدأ الصب.'
+        : near ? 'اقتربت من الجرعة. خفّف الصب.' : 'جارٍ القياس. استمر في الصب ببطء.';
+    }
+    if (step === 3) voiceText = 'وصلت إلى خمسة مل. أوقف الصب.';
+    const voiceBg = warn ? '#FDE8E0' : '#E8F5F3';
+    const voiceFg = warn ? '#7A2108' : '#0F2A2B';
+
+    let btnLabel = 'ابدأ المسح';
+    if (step === 1) btnLabel = warn ? 'أعد المسح' : 'ابدأ القياس';
+    if (step === 2) btnLabel = 'محاكاة الصب (+0.5 مل)';
+    if (step === 3) btnLabel = 'جرعة جديدة';
+
+    let beepLabel = 'الصفارة صامتة';
+    let beepBg = '#FFFFFF';
+    let beepFg = '#4A6061';
+    let beepBd = '#C9D8D6';
+    if (near) { beepLabel = 'صفارة متقطعة: اقتربت'; beepBg = '#FCE9C8'; beepFg = '#7A4300'; beepBd = '#F2A33A'; }
+    if (done) { beepLabel = 'صفارة مستمرة: أوقف الصب'; beepBg = '#F2A33A'; beepFg = '#3B2200'; beepBd = '#F2A33A'; }
+
+    const nameOk = 'فيفادول شراب';
+    const companyName = mismatch ? 'أموكسيسيلين شراب' : nameOk;
+    const okRow = { bg: '#F3F6F5', fg: '#0F2A2B' };
+    const badRow = { bg: '#FDE8E0', fg: '#7A2108' };
+    const rows = [
+      Object.assign({ k: 'الاسم (ليبل الشركة)', v: companyName }, mismatch ? badRow : okRow),
+      Object.assign({ k: 'الاسم (ليبل الصيدلية)', v: nameOk }, mismatch ? badRow : okRow),
+      Object.assign({ k: 'التركيز', v: '120 ملغ / 5 مل' }, okRow),
+      Object.assign({ k: 'تاريخ الانتهاء', v: '08/2027' }, okRow),
+      Object.assign({ k: 'الجرعة', v: '5 مل · 3 مرات يوميًا' }, okRow),
+      Object.assign({ k: 'المريض', v: 'ريم (مثال)' }, okRow)
+    ];
+
+    return {
+      steps: steps,
+      ringColor: ringColor,
+      screenMain: screenMain,
+      screenSub: screenSub,
+      screenColor: screenColor,
+      voiceText: voiceText,
+      voiceBg: voiceBg,
+      voiceFg: voiceFg,
+      btnLabel: btnLabel,
+      beepLabel: beepLabel,
+      beepBg: beepBg,
+      beepFg: beepFg,
+      beepBd: beepBd,
+      rows: rows,
+      showRows: step >= 1,
+      showReading: step === 0,
+      showFill: step >= 2,
+      fillPct: (poured / 5 * 100) + '%',
+      pouredText: poured.toFixed(1),
+      mmLabel: mismatch ? 'إلغاء سيناريو عدم التطابق' : 'جرّب سيناريو: دواء غير مطابق',
+      mmBg: mismatch ? '#FDE8E0' : '#FFFFFF',
+      mmFg: mismatch ? '#7A2108' : '#0F2A2B',
+      mmBd: mismatch ? '#E0623A' : '#C9D8D6',
+      advance: () => this.advance(),
+      toggleMismatch: () => this.toggleMismatch(),
+      reset: () => this.reset()
+    };
+  }
+}
+</script>
+</body>
+</html>

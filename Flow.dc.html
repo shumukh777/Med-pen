@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تدفّق عمل قلم دواء الذكي</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1200px;height:560px;box-sizing:border-box;padding:40px;display:flex;flex-direction:column;gap:28px;background:#F3F6F5;color:#0F2A2B;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl">
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:34px;font-weight:700;color:#0B5D5E">تدفّق العمل</h1>
+<p style="margin:0;font-size:17px;color:#4A6061">من مسح الليبل إلى الصفارة، ستّ خطوات كلها بالصوت</p>
+</div>
+
+<div style="display:flex;align-items:stretch;justify-content:space-between">
+
+<div style="width:152px;flex:none;background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;gap:10px">
+<span style="width:34px;height:34px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">1</span>
+<h2 style="margin:0;font-size:18px;font-weight:700;line-height:1.4">مسح ليبل الشركة</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#25403F">الاسم والتركيز وتاريخ الانتهاء</p>
+</div>
+<div style="width:36px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0B5D5E" aria-hidden="true">←</div>
+
+<div style="width:152px;flex:none;background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;gap:10px">
+<span style="width:34px;height:34px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">2</span>
+<h2 style="margin:0;font-size:18px;font-weight:700;line-height:1.4">مسح ليبل الصيدلية</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#25403F">الجرعة والتكرار واسم المريض</p>
+</div>
+<div style="width:36px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0B5D5E" aria-hidden="true">←</div>
+
+<div style="width:152px;flex:none;background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;gap:10px">
+<span style="width:34px;height:34px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">3</span>
+<h2 style="margin:0;font-size:18px;font-weight:700;line-height:1.4">المقارنة والتحقق</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#25403F">مطابقة الليبلين والتأكد من وضوح القراءة</p>
+</div>
+<div style="width:36px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0B5D5E" aria-hidden="true">←</div>
+
+<div style="width:152px;flex:none;background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;gap:10px">
+<span style="width:34px;height:34px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">4</span>
+<h2 style="margin:0;font-size:18px;font-weight:700;line-height:1.4">وضع الملعقة</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#25403F">يعلن الجهاز: جاهز لوضع الدواء</p>
+</div>
+<div style="width:36px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0B5D5E" aria-hidden="true">←</div>
+
+<div style="width:152px;flex:none;background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;gap:10px">
+<span style="width:34px;height:34px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">5</span>
+<h2 style="margin:0;font-size:18px;font-weight:700;line-height:1.4">القياس بالوزن</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#25403F">تحويل الوزن إلى مل حسب كثافة الدواء</p>
+</div>
+<div style="width:36px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0B5D5E" aria-hidden="true">←</div>
+
+<div style="width:152px;flex:none;background:#0B5D5E;border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;gap:10px;color:#FFFFFF">
+<span style="width:34px;height:34px;border-radius:50%;background:#FFFFFF;color:#0B5D5E;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">6</span>
+<h2 style="margin:0;font-size:18px;font-weight:700;line-height:1.4">الصفارة</h2>
+<p style="margin:0;font-size:15px;line-height:1.6">تنبيه عند الوصول للجرعة، فيوقف المستخدم الصب</p>
+</div>
+
+</div>
+
+<div style="background:#FDE8E0;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:6px;color:#7A2108">
+<h2 style="margin:0;font-size:19px;font-weight:700">عند الشك، يتوقف الجهاز</h2>
+<p style="margin:0;font-size:16px;line-height:1.7">إذا لم يطابق اسم الدواء الوصفة، أو كانت القراءة غير واضحة، ينبّه الجهاز صوتيًا ويمنع القياس ويطلب من المستخدم المساعدة، بدل أن يخمّن.</p>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

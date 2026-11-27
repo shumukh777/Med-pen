@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مكوّنات قلم دواء الذكي</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1200px;height:800px;box-sizing:border-box;padding:40px;display:flex;flex-direction:column;gap:24px;background:#F3F6F5;color:#0F2A2B;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:34px;font-weight:700;color:#0B5D5E">مكوّنات الجهاز</h1>
+<p style="margin:0;font-size:17px;color:#4A6061">ما يحتاجه القلم ليقرأ ويتحقق ويقيس وينبّه</p>
+</div>
+<div style="padding:8px 16px;border-radius:999px;background:#FCE9C8;color:#7A4300;font-size:14px;font-weight:600">القطع المذكورة مقترحة للنموذج الأولي</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px">
+
+<div style="background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:36px;height:36px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none">1</span>
+<h2 style="margin:0;font-size:20px;font-weight:700">كاميرا القراءة</h2>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#25403F">كاميرا صغيرة في رأس القلم تقرأ ليبل الشركة وليبل الصيدلية، ثم يحوّل الذكاء الاصطناعي النص إلى صوت.</p>
+<div style="margin-top:auto;padding:8px 12px;border-radius:10px;background:#E8F5F3;font-size:14px;color:#0B5D5E;font-weight:600">مقترح: وحدة كاميرا مع معالجة عبر الجوال أو السحابة</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:36px;height:36px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none">2</span>
+<h2 style="margin:0;font-size:20px;font-weight:700">مكبّر صوت وصفارة</h2>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#25403F">ينطق اسم الدواء والجرعة والتحذيرات، ويصفّر عند الوصول إلى الجرعة المطلوبة.</p>
+<div style="margin-top:auto;padding:8px 12px;border-radius:10px;background:#E8F5F3;font-size:14px;color:#0B5D5E;font-weight:600">مقترح: مكبّر صغير مع بازر</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:36px;height:36px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none">3</span>
+<h2 style="margin:0;font-size:20px;font-weight:700">مستشعر الوزن</h2>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#25403F">يزن الدواء داخل الملعقة، ثم يحوّل الوزن إلى مل بحسب كثافة الدواء المقروء.</p>
+<div style="margin-top:auto;padding:8px 12px;border-radius:10px;background:#E8F5F3;font-size:14px;color:#0B5D5E;font-weight:600">مقترح: خلية حمل صغيرة مع مضخّم HX711</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:36px;height:36px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none">4</span>
+<h2 style="margin:0;font-size:20px;font-weight:700">شاشة الوزن</h2>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#25403F">في منتصف القلم، بخط كبير وعالي التباين، لتفيد ضعاف البصر ومقدّمي الرعاية.</p>
+<div style="margin-top:auto;padding:8px 12px;border-radius:10px;background:#E8F5F3;font-size:14px;color:#0B5D5E;font-weight:600">مقترح: شاشة صغيرة بخط كبير</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:36px;height:36px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none">5</span>
+<h2 style="margin:0;font-size:20px;font-weight:700">مدخل الملعقة</h2>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#25403F">فتحة تثبّت ملعقة أحادية الاستخدام، فتبقى القياسات نظيفة بدون تلوّث بين الجرعات.</p>
+<div style="margin-top:auto;padding:8px 12px;border-radius:10px;background:#E8F5F3;font-size:14px;color:#0B5D5E;font-weight:600">مقترح: قطعة مطبوعة ثلاثية الأبعاد</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #D5E1DF;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:36px;height:36px;border-radius:50%;background:#0B5D5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none">6</span>
+<h2 style="margin:0;font-size:20px;font-weight:700">بطارية وزر تشغيل</h2>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#25403F">بطارية قابلة للشحن عبر USB-C، وزر واحد بارز بملمس مميّز يُعرف باللمس.</p>
+<div style="margin-top:auto;padding:8px 12px;border-radius:10px;background:#E8F5F3;font-size:14px;color:#0B5D5E;font-weight:600">مقترح: بطارية ليثيوم صغيرة</div>
+</div>
+
+</div>
+
+<div style="background:#FCE9C8;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:6px;color:#3B2200">
+<h2 style="margin:0;font-size:19px;font-weight:700">نقطة أمان أساسية: معايرة الكثافة</h2>
+<p style="margin:0;font-size:16px;line-height:1.7">الجرعة تُقاس بالمل، لكن الميزان يقيس الوزن. لذلك يربط الجهاز اسم الدواء المقروء بكثافته المسجّلة قبل أن يحوّل الوزن إلى حجم، وإذا لم يتعرّف على الدواء بثقة يرفض القياس وينبّه المستخدم.</p>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

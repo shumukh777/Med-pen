@@ -1,0 +1,32 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 920,
+      "title": "النموذج التفاعلي",
+      "is_interactive": true
+    },
+    {
+      "file": "Anatomy.dc.html",
+      "x": 1280,
+      "y": 0,
+      "w": 1200,
+      "h": 800,
+      "title": "مكوّنات الجهاز"
+    },
+    {
+      "file": "Flow.dc.html",
+      "x": 0,
+      "y": 1040,
+      "w": 1200,
+      "h": 560,
+      "title": "تدفّق العمل"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
